@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Friction &amp; Wedges | Self-Check Calculators</title>
+  <title>Statics of Rigid Bodies — Interactive Solver Portfolio</title>
   <style>
     :root {
-      --navy-dark: #0a1b2a;
-      --navy-main: #0f263a;
-      --navy-light: #163652;
-      --accent-gold: #e5a93c;
-      --accent-gold-hover: #d4962a;
-      --bg-page: #f4f6f9;
+      --navy-dark: #0a2239;
+      --navy-main: #0f2c48;
+      --navy-card: #0c233a;
+      --accent-gold: #f5b400;
+      --accent-blue: #1e56a0;
+      --badge-bg: #eef4ff;
+      --badge-text: #1e56a0;
+      --bg-page: #f3f5f8;
       --bg-card: #ffffff;
+      --bg-calc: #f6f8fb;
       --text-main: #1a2530;
       --text-muted: #5a6a7a;
-      --border: #dce2e8;
+      --border: #d9e1e8;
     }
 
     * {
@@ -32,296 +35,253 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 60%, var(--navy-light) 100%);
+      background-color: var(--navy-dark);
       color: #ffffff;
-      padding: 1.75rem 2rem;
-      border-bottom: 4px solid var(--accent-gold);
+      padding: 1.75rem 2.25rem;
+      border-bottom: 5px solid var(--accent-gold);
     }
 
     .header-inner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-    }
-
-    .brand-tag {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 700;
     }
 
     header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: #ffffff;
+      margin-bottom: 0.35rem;
     }
 
-    .student-info {
-      margin-top: 0.25rem;
-      text-align: left;
-    }
-
-    .student-info .name {
-      font-weight: 700;
-      color: #ffffff;
+    .header-meta {
       font-size: 0.95rem;
-    }
-
-    .student-info .section {
-      color: #c7d6e3;
-      font-size: 0.85rem;
+      color: #d6e2ec;
     }
 
     main {
-      max-width: 1100px;
-      margin: 2rem auto;
-      padding: 0 1.5rem 3rem;
+      max-width: 1120px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
 
-    .section-title {
+    .solver-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 2px 10px rgba(10, 34, 57, 0.05);
+    }
+
+    .solver-header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+    }
+
+    .solver-header h2 {
       font-size: 1.35rem;
-      color: var(--navy-main);
-      margin-bottom: 0.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
     }
 
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .source-badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 1.75rem;
+      align-items: start;
       margin-bottom: 1.5rem;
     }
 
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
+    @media (max-width: 820px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .card {
-      background: var(--bg-card);
+    .diagram-box {
       border: 1px solid var(--border);
-      border-top: 4px solid var(--navy-main);
       border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(15, 38, 58, 0.05);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(15, 38, 58, 0.1);
-    }
-
-    .card-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      color: var(--navy-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .figure-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem;
-      margin-bottom: 1.15rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .figure-box svg {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      display: block;
-    }
-
-    .solver-figure {
-      margin-top: 1rem;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
+      padding: 1rem 1rem 0.75rem;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .solver-figure svg {
+    .diagram-box svg {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       height: auto;
       display: block;
     }
 
-    .figure-caption {
+    .sign-note {
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 0.4rem;
+      margin-top: 0.5rem;
       text-align: center;
     }
 
-    .btn-gold {
-      display: inline-block;
-      background-color: var(--accent-gold);
-      color: var(--navy-dark);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.6rem 1.1rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-      text-align: center;
-    }
-
-    .btn-gold:hover {
-      background-color: var(--accent-gold-hover);
-    }
-
-    .btn-back {
-      background-color: transparent;
-      color: var(--navy-main);
-      border: 1.5px solid var(--navy-main);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.45rem 0.95rem;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-bottom: 1.25rem;
-    }
-
-    .btn-back:hover {
-      background-color: var(--navy-main);
-      color: #ffffff;
-    }
-
-    .solver-view {
-      display: none;
-    }
-
-    .solver-view.active {
-      display: block;
-    }
-
-    .solver-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy-main);
-      border-radius: 10px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 8px rgba(15, 38, 58, 0.06);
-    }
-
-    .solver-grid {
+    .inputs-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.75rem;
-      margin-top: 1.25rem;
+      gap: 1rem 1.15rem;
     }
 
-    @media (max-width: 768px) {
-      .solver-grid { grid-template-columns: 1fr; }
-    }
-
-    .input-group {
-      margin-bottom: 0.9rem;
+    @media (max-width: 520px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .input-group label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy-main);
-      margin-bottom: 0.25rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.35rem;
     }
 
     .input-group input {
       width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
       font-size: 0.95rem;
+      color: #0f172a;
+      background: #ffffff;
     }
 
     .input-group input:focus {
       outline: none;
-      border-color: var(--navy-light);
-      box-shadow: 0 0 0 2px rgba(22, 54, 82, 0.15);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(30, 86, 160, 0.14);
     }
 
-    .results-box {
-      background: #f0f4f8;
-      border-left: 4px solid var(--navy-main);
-      border-radius: 6px;
-      padding: 1.15rem;
-      margin-bottom: 1rem;
+    .calc-box {
+      background: var(--bg-calc);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
     }
 
-    .results-box h4 {
-      color: var(--navy-dark);
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.35rem 0;
-      border-bottom: 1px solid #d5dfe8;
-      font-size: 0.92rem;
-    }
-
-    .result-row:last-child {
-      border-bottom: none;
-    }
-
-    .result-val {
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .about-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .about-box h3 {
-      color: var(--navy-main);
+    .calc-box h3 {
       font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.7rem;
+    }
+
+    .calc-steps {
+      list-style: disc;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-bottom: 1.25rem;
+    }
+
+    .calc-steps li {
       margin-bottom: 0.35rem;
+    }
+
+    .defs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .defs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .defs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .def-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      background: #ffffff;
+    }
+
+    .def-item h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+
+    .def-item p {
+      font-size: 0.85rem;
+      color: #334155;
+      margin-bottom: 0.45rem;
+    }
+
+    .def-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .result-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-card {
+      background-color: var(--navy-card);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .result-card .res-label {
+      font-size: 0.78rem;
+      color: #c6d4e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-card .res-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-gold);
     }
 
     footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       padding: 1.25rem;
       border-top: 1px solid var(--border);
@@ -332,242 +292,307 @@
 
   <header>
     <div class="header-inner">
-      <div class="brand-tag">Civil Engineering • Statics of Rigid Bodies</div>
-      <h1>Friction &amp; Wedges Hub</h1>
-      <div class="student-info">
-        <div class="name">MENDOZA, RUTH ANGELA I.</div>
-        <div class="section">BSCE - 2110</div>
+      <h1>Statics of Rigid Bodies — Interactive Solver Portfolio</h1>
+      <div class="header-meta">
+        Student Name: MENDOZA, RUTH ANGELA I. | Section: BSCE - 2110 | Units: N, lb, deg
       </div>
     </div>
   </header>
 
   <main>
-    <div id="dashboard-view">
-      <h2 class="section-title">Self-Check Calculators</h2>
-      <p class="section-subtitle">Choose a sample problem to open its standalone solver</p>
+    <!-- DEFINITIONS SECTION IN PORTFOLIO CARD LAYOUT -->
+    <section class="solver-card" id="definitions-section">
+      <div class="solver-header">
+        <h2>Key Definitions: Friction, Wedges &amp; Equilibrium</h2>
+        <span class="source-badge">Source: Statics Reference — Core Terms &amp; Friction Parameters</span>
+      </div>
 
-      <div class="card-grid">
-        <div class="card">
-          <div>
-            <div class="card-label">P1 • Problem 8.9 (Inclined Rail)</div>
-            <h3>Block on an Inclined Rail</h3>
-            <p>Determine the smallest force P to start moving up, keep moving up, and prevent moving down a rough inclined rail.</p>
-            <div class="figure-box">
-              <svg viewBox="0 0 280 150" role="img" aria-label="Figure for Problem 8.9: Block on an inclined rail">
-                <line x1="25" y1="128" x2="255" y2="38" stroke="#0f263a" stroke-width="4" stroke-linecap="round" />
-                <line x1="25" y1="128" x2="135" y2="128" stroke="#5a6a7a" stroke-width="1.5" stroke-dasharray="4 3" />
-                <path d="M 65 128 A 40 40 0 0 0 58 115" fill="none" stroke="#0f263a" stroke-width="1.5" />
-                <text x="70" y="123" font-size="11" font-weight="700" fill="#0f263a">α</text>
-                <g transform="translate(135, 85) rotate(-20)">
-                  <rect x="-22" y="-16" width="44" height="32" rx="3" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                  <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0a1b2a">W</text>
-                  <line x1="22" y1="0" x2="62" y2="-22" stroke="#0f263a" stroke-width="2.2" />
-                  <polygon points="62,-22 53,-21 57,-14" fill="#0f263a" />
-                  <text x="66" y="-20" font-size="11" font-weight="700" fill="#0f263a">P</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-          <button class="btn-gold" onclick="openSolver('p89')">Open Solver →</button>
+      <div class="defs-grid">
+        <div class="def-item">
+          <h4>Wedge</h4>
+          <p>A simple triangular machine (typically with a small inclined angle θ) used to lift heavy loads or transmit large normal forces using a smaller driving force.</p>
+          <span class="def-tag">Small θ → Mechanical Advantage</span>
         </div>
-
-        <div class="card">
-          <div>
-            <div class="card-label">P2 • Problem 8.7 (Moving Belt)</div>
-            <h3>Block Attached to Link AB</h3>
-            <p>Calculate the horizontal belt force P required to maintain motion to the left and to the right with a pinned link.</p>
-            <div class="figure-box">
-              <svg viewBox="0 0 280 150" role="img" aria-label="Figure for Problem 8.7: Block on moving belt attached to link AB">
-                <rect x="25" y="102" width="230" height="12" rx="4" fill="#dce2e8" stroke="#0f263a" stroke-width="2" />
-                <line x1="55" y1="124" x2="105" y2="124" stroke="#0f263a" stroke-width="1.8" />
-                <polygon points="55,124 63,120 63,128" fill="#0f263a" />
-                <polygon points="105,124 97,120 97,128" fill="#0f263a" />
-                <text x="80" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#0f263a">Belt</text>
-                <rect x="115" y="70" width="44" height="32" rx="3" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                <text x="137" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#0a1b2a">m</text>
-                <line x1="137" y1="70" x2="215" y2="28" stroke="#0f263a" stroke-width="2.5" stroke-linecap="round" />
-                <circle cx="137" cy="70" r="3.5" fill="#ffffff" stroke="#0f263a" stroke-width="2" />
-                <circle cx="215" cy="28" r="4" fill="#0f263a" />
-                <text x="128" y="62" font-size="10" font-weight="700" fill="#0f263a">A</text>
-                <text x="222" y="28" font-size="10" font-weight="700" fill="#0f263a">B</text>
-                <line x1="159" y1="86" x2="205" y2="86" stroke="#0f263a" stroke-width="2.2" />
-                <polygon points="205,86 197,82 197,90" fill="#0f263a" />
-                <text x="213" y="90" font-size="11" font-weight="700" fill="#0f263a">P</text>
-              </svg>
-            </div>
-          </div>
-          <button class="btn-gold" onclick="openSolver('p87')">Open Solver →</button>
+        <div class="def-item">
+          <h4>Friction</h4>
+          <p>A tangential contact force that opposes relative motion or the tendency of motion between two rough surfaces in contact, acting parallel to the contact surface.</p>
+          <span class="def-tag">Parallel to Contact Surface</span>
         </div>
-
-        <div class="card">
-          <div>
-            <div class="card-label">P3 • Problem 8.57 (Wedges)</div>
-            <h3>Block on a Wedge</h3>
-            <p>Find the wedge angle θ for impending sliding and the normal force exerted by the vertical wall on the block.</p>
-            <div class="figure-box">
-              <svg viewBox="0 0 280 150" role="img" aria-label="Figure for Problem 8.57: Block on a wedge against a wall">
-                <rect x="220" y="22" width="12" height="106" fill="#dce2e8" stroke="#0f263a" stroke-width="2" />
-                <line x1="25" y1="128" x2="255" y2="128" stroke="#0f263a" stroke-width="2.5" />
-                <polygon points="85,128 220,128 220,76" fill="#0f263a" opacity="0.16" stroke="#0f263a" stroke-width="2" />
-                <text x="108" y="122" font-size="10" font-weight="700" fill="#0f263a">θ</text>
-                <polygon points="150,103 220,76 220,38 150,65" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                <text x="185" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0a1b2a">W</text>
-                <line x1="45" y1="115" x2="82" y2="115" stroke="#0f263a" stroke-width="2.2" />
-                <polygon points="82,115 74,111 74,119" fill="#0f263a" />
-                <text x="34" y="119" font-size="11" font-weight="700" fill="#0f263a">P</text>
-              </svg>
-            </div>
-          </div>
-          <button class="btn-gold" onclick="openSolver('p857')">Open Solver →</button>
+        <div class="def-item">
+          <h4>Impending Motion</h4>
+          <p>The critical threshold where a body is just about to slip or slide across a surface; static friction reaches its maximum value at this instant.</p>
+          <span class="def-tag">F<sub>max</sub> = μ<sub>s</sub>N</span>
+        </div>
+        <div class="def-item">
+          <h4>Coefficient of Kinetic Friction (μ<sub>k</sub>)</h4>
+          <p>The ratio of kinetic friction force to normal force when two surfaces are actively sliding relative to each other; smaller than μ<sub>s</sub>.</p>
+          <span class="def-tag">μ<sub>k</sub> = F<sub>k</sub> / N</span>
+        </div>
+        <div class="def-item">
+          <h4>Coefficient of Static Friction (μ<sub>s</sub>)</h4>
+          <p>The ratio of maximum static friction force to normal force just before sliding begins, depending on the material pair and surface roughness.</p>
+          <span class="def-tag">μ<sub>s</sub> = F<sub>max</sub> / N = tan φ<sub>s</sub></span>
+        </div>
+        <div class="def-item">
+          <h4>Equilibrium</h4>
+          <p>The state in which the net forces and net moments acting on a rigid body equal zero, keeping it at rest or moving with constant velocity.</p>
+          <span class="def-tag">ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0</span>
         </div>
       </div>
 
-      <div class="about-box">
-        <h3>About This Hub</h3>
-        <p>This educational calculator demonstrates static and kinetic friction equilibrium calculations (Beer &amp; Johnston) for learning and self-checking purposes.</p>
-      </div>
-    </div>
-
-    <div id="solver-p89" class="solver-view">
-      <button class="btn-back" onclick="goHome()">← Back to Hub</button>
-      <div class="solver-panel">
-        <div class="card-label">Problem 8.9 • Inclined Rail</div>
-        <h2 class="section-title">Block on an Inclined Rail</h2>
-        <div class="solver-grid">
-          <div>
-            <div class="input-group"><label>Block Weight W (N)</label><input type="number" id="p89_W" value="600" oninput="calc89()"></div>
-            <div class="input-group"><label>Rail Angle α (°)</label><input type="number" id="p89_alpha" value="35" oninput="calc89()"></div>
-            <div class="input-group"><label>Force Angle θ from horizontal (°)</label><input type="number" id="p89_theta" value="60" oninput="calc89()"></div>
-            <div class="input-group"><label>Static Friction Coefficient μs</label><input type="number" step="0.01" id="p89_mus" value="0.25" oninput="calc89()"></div>
-            <div class="input-group"><label>Kinetic Friction Coefficient μk</label><input type="number" step="0.01" id="p89_muk" value="0.20" oninput="calc89()"></div>
+      <div class="calc-box">
+        <h3>Key Friction &amp; Equilibrium Summary</h3>
+        <ul class="calc-steps">
+          <li><strong>Static vs. Kinetic Friction:</strong> Before slip occurs, 0 ≤ F ≤ μ<sub>s</sub>N; once sliding starts, F<sub>k</sub> = μ<sub>k</sub>N (typically μ<sub>k</sub> &lt; μ<sub>s</sub>).</li>
+          <li><strong>Friction Angle Relation:</strong> The angle of static friction is φ<sub>s</sub> = tan<sup>−1</sup>(μ<sub>s</sub>) and kinetic friction angle is φ<sub>k</sub> = tan<sup>−1</sup>(μ<sub>k</sub>).</li>
+          <li><strong>2D Particle / Body Equilibrium:</strong> Apply ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0 along convenient coordinate axes (and ΣM = 0 when moment arms are present).</li>
+        </ul>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="res-label">Static Friction Limit</div>
+            <div class="res-value">F<sub>max</sub> = μ<sub>s</sub>N</div>
           </div>
-          <div>
-            <div class="results-box">
-              <h4>Calculated Results</h4>
-              <div class="result-row"><span>(a) P to start moving up</span><span class="result-val" id="p89_res_a">—</span></div>
-              <div class="result-row"><span>(b) P to keep moving up</span><span class="result-val" id="p89_res_b">—</span></div>
-              <div class="result-row"><span>(c) P to prevent moving down</span><span class="result-val" id="p89_res_c">—</span></div>
-            </div>
-            <div class="solver-figure">
-              <svg viewBox="0 0 320 165" role="img" aria-label="Free-body diagram for Problem 8.9">
-                <line x1="25" y1="140" x2="295" y2="35" stroke="#0f263a" stroke-width="4" stroke-linecap="round" />
-                <line x1="25" y1="140" x2="150" y2="140" stroke="#5a6a7a" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text x="75" y="135" font-size="11" font-weight="700" fill="#0f263a">α</text>
-                <g transform="translate(155, 89) rotate(-21)">
-                  <rect x="-26" y="-18" width="52" height="36" rx="4" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#0a1b2a">W</text>
-                  <line x1="0" y1="18" x2="0" y2="48" stroke="#163652" stroke-width="2" />
-                  <polygon points="0,18 -4,26 4,26" fill="#163652" />
-                  <text x="8" y="42" font-size="11" font-weight="700" fill="#163652">N</text>
-                  <line x1="26" y1="0" x2="72" y2="-24" stroke="#0f263a" stroke-width="2.4" />
-                  <polygon points="72,-24 62,-23 66,-15" fill="#0f263a" />
-                  <text x="76" y="-22" font-size="12" font-weight="700" fill="#0f263a">P</text>
-                </g>
-              </svg>
-              <div class="figure-caption">Fig. 8.9 — Block of weight W on an incline α with pull P at angle θ from horizontal.</div>
-            </div>
+          <div class="result-card">
+            <div class="res-label">Sliding Friction Force</div>
+            <div class="res-value">F<sub>k</sub> = μ<sub>k</sub>N</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">Static Equilibrium</div>
+            <div class="res-value">ΣF = 0, ΣM = 0</div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="solver-p87" class="solver-view">
-      <button class="btn-back" onclick="goHome()">← Back to Hub</button>
-      <div class="solver-panel">
-        <div class="card-label">Problem 8.7 • Moving Belt</div>
-        <h2 class="section-title">Block Attached to Link AB</h2>
-        <div class="solver-grid">
-          <div>
-            <div class="input-group"><label>Block Mass m (kg)</label><input type="number" id="p87_m" value="10" oninput="calc87()"></div>
-            <div class="input-group"><label>Link Angle θ (°)</label><input type="number" id="p87_theta" value="35" oninput="calc87()"></div>
-            <div class="input-group"><label>Kinetic Friction Coefficient μk</label><input type="number" step="0.01" id="p87_muk" value="0.25" oninput="calc87()"></div>
+    <!-- SOLVER 1: PROBLEM 8.9 -->
+    <section class="solver-card" id="solver-89">
+      <div class="solver-header">
+        <h2>Solver 1: Block on an Inclined Rail (Friction)</h2>
+        <span class="source-badge">Source: Beer &amp; Johnston Problem 8.9 — Inclined Plane Equilibrium</span>
+      </div>
+
+      <div class="top-grid">
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Problem 8.9 Block on Inclined Rail">
+            <line x1="25" y1="52" x2="25" y2="18" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="25,16 21,23 29,23" fill="#1e56a0" />
+            <text x="31" y="23" font-size="10" font-weight="700" fill="#1e56a0">+y</text>
+            <line x1="25" y1="52" x2="62" y2="52" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="64,52 57,48 57,56" fill="#1e56a0" />
+            <text x="66" y="55" font-size="10" font-weight="700" fill="#1e56a0">+x</text>
+
+            <line x1="45" y1="160" x2="320" y2="50" stroke="#0f2c48" stroke-width="5" stroke-linecap="round" />
+            <line x1="45" y1="160" x2="185" y2="160" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" />
+            <path d="M 95 160 A 50 50 0 0 0 88 142" fill="none" stroke="#0f2c48" stroke-width="1.5" />
+            <text x="103" y="153" font-size="11" font-weight="700" fill="#0f2c48">α</text>
+
+            <g transform="translate(185, 104) rotate(-22)">
+              <rect x="-28" y="-20" width="56" height="40" rx="3" fill="#d5e1ee" stroke="#0f2c48" stroke-width="2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2239">W</text>
+              <line x1="0" y1="20" x2="0" y2="52" stroke="#1e56a0" stroke-width="2" />
+              <polygon points="0,20 -4,28 4,28" fill="#1e56a0" />
+              <text x="8" y="46" font-size="11" font-weight="700" fill="#1e56a0">N</text>
+              <line x1="28" y1="0" x2="82" y2="-28" stroke="#dc2626" stroke-width="2.4" />
+              <polygon points="82,-28 72,-27 76,-19" fill="#dc2626" />
+              <text x="86" y="-26" font-size="11" font-weight="700" fill="#dc2626">P (N)</text>
+              <text x="58" y="-3" font-size="10" font-weight="700" fill="#dc2626">θ°</text>
+            </g>
+          </svg>
+          <div class="sign-note">Sign Convention: +x up the incline, +y perpendicular to rail (α).</div>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="input-group">
+            <label for="p89_W">Block Weight W (N)</label>
+            <input type="number" id="p89_W" value="600" oninput="calc89()" />
           </div>
-          <div>
-            <div class="results-box">
-              <h4>Calculated Results (g = 9.81 m/s²)</h4>
-              <div class="result-row"><span>(a) P (belt moving left)</span><span class="result-val" id="p87_res_a">—</span></div>
-              <div class="result-row"><span>(b) P (belt moving right)</span><span class="result-val" id="p87_res_b">—</span></div>
-            </div>
-            <div class="solver-figure">
-              <svg viewBox="0 0 320 165" role="img" aria-label="Diagram for Problem 8.7">
-                <rect x="25" y="114" width="270" height="14" rx="4" fill="#dce2e8" stroke="#0f263a" stroke-width="2" />
-                <line x1="55" y1="140" x2="115" y2="140" stroke="#0f263a" stroke-width="1.8" />
-                <polygon points="55,140 64,136 64,144" fill="#0f263a" />
-                <polygon points="115,140 106,136 106,144" fill="#0f263a" />
-                <text x="85" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f263a">Belt (← / →)</text>
-                <rect x="120" y="78" width="50" height="36" rx="4" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                <text x="145" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0a1b2a">m</text>
-                <line x1="145" y1="78" x2="245" y2="28" stroke="#0f263a" stroke-width="2.5" />
-                <line x1="145" y1="78" x2="210" y2="78" stroke="#5a6a7a" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text x="185" y="73" font-size="11" font-weight="700" fill="#0f263a">θ</text>
-                <circle cx="145" cy="78" r="4" fill="#ffffff" stroke="#0f263a" stroke-width="2" />
-                <circle cx="245" cy="28" r="4.5" fill="#0f263a" />
-                <text x="134" y="70" font-size="11" font-weight="700" fill="#0f263a">A</text>
-                <text x="253" y="28" font-size="11" font-weight="700" fill="#0f263a">B</text>
-                <line x1="170" y1="96" x2="225" y2="96" stroke="#0f263a" stroke-width="2.4" />
-                <polygon points="225,96 216,91 216,101" fill="#0f263a" />
-                <text x="234" y="100" font-size="12" font-weight="700" fill="#0f263a">P</text>
-              </svg>
-              <div class="figure-caption">Fig. 8.7 — Block of mass m on a moving belt restrained by link AB at angle θ.</div>
-            </div>
+          <div class="input-group">
+            <label for="p89_alpha">Rail Angle α (deg)</label>
+            <input type="number" id="p89_alpha" value="35" oninput="calc89()" />
+          </div>
+          <div class="input-group">
+            <label for="p89_theta">Force Angle θ from Horizontal (deg)</label>
+            <input type="number" id="p89_theta" value="60" oninput="calc89()" />
+          </div>
+          <div class="input-group">
+            <label for="p89_mus">Static Friction μs</label>
+            <input type="number" step="0.01" id="p89_mus" value="0.25" oninput="calc89()" />
+          </div>
+          <div class="input-group">
+            <label for="p89_muk">Kinetic Friction μk</label>
+            <input type="number" step="0.01" id="p89_muk" value="0.20" oninput="calc89()" />
           </div>
         </div>
       </div>
-    </div>
 
-    <div id="solver-p857" class="solver-view">
-      <button class="btn-back" onclick="goHome()">← Back to Hub</button>
-      <div class="solver-panel">
-        <div class="card-label">Problem 8.57 • Wedges</div>
-        <h2 class="section-title">Block on a Wedge</h2>
-        <div class="solver-grid">
-          <div>
-            <div class="input-group"><label>Block Weight W (lb)</label><input type="number" id="p857_W" value="200" oninput="calc857()"></div>
-            <div class="input-group"><label>Static Friction Coefficient μs</label><input type="number" step="0.01" id="p857_mus" value="0.25" oninput="calc857()"></div>
+      <div class="calc-box">
+        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <ul class="calc-steps" id="p89_steps"></ul>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="res-label">(a) P to Start Moving Up</div>
+            <div class="res-value" id="p89_res_a">—</div>
           </div>
-          <div>
-            <div class="results-box">
-              <h4>Calculated Results</h4>
-              <div class="result-row"><span>Angle of Friction φs</span><span class="result-val" id="p857_phi">—</span></div>
-              <div class="result-row"><span>Wedge Angle θ (impending)</span><span class="result-val" id="p857_theta">—</span></div>
-              <div class="result-row"><span>Normal Force from Wall N</span><span class="result-val" id="p857_N">—</span></div>
-            </div>
-            <div class="solver-figure">
-              <svg viewBox="0 0 320 165" role="img" aria-label="Diagram for Problem 8.57">
-                <rect x="255" y="22" width="14" height="118" fill="#dce2e8" stroke="#0f263a" stroke-width="2" />
-                <line x1="25" y1="140" x2="295" y2="140" stroke="#0f263a" stroke-width="2.5" />
-                <polygon points="95,140 255,140 255,82" fill="#0f263a" opacity="0.16" stroke="#0f263a" stroke-width="2" />
-                <text x="122" y="133" font-size="11" font-weight="700" fill="#0f263a">θ</text>
-                <polygon points="168,113 255,82 255,40 168,71" fill="#e5a93c" stroke="#0f263a" stroke-width="2" />
-                <text x="211" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0a1b2a">W</text>
-                <line x1="40" y1="126" x2="90" y2="126" stroke="#0f263a" stroke-width="2.4" />
-                <polygon points="90,126 81,121 81,131" fill="#0f263a" />
-                <text x="28" y="130" font-size="12" font-weight="700" fill="#0f263a">P</text>
-              </svg>
-              <div class="figure-caption">Fig. 8.57 — Block of weight W on a wedge against a vertical wall with impending slip.</div>
-            </div>
+          <div class="result-card">
+            <div class="res-label">(b) P to Keep Moving Up</div>
+            <div class="res-value" id="p89_res_b">—</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">(c) P to Prevent Moving Down</div>
+            <div class="res-value" id="p89_res_c">—</div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- SOLVER 2: PROBLEM 8.7 -->
+    <section class="solver-card" id="solver-87">
+      <div class="solver-header">
+        <h2>Solver 2: Block on Moving Belt Attached to Link AB</h2>
+        <span class="source-badge">Source: Beer &amp; Johnston Problem 8.7 — Kinetic Friction Equilibrium</span>
+      </div>
+
+      <div class="top-grid">
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Problem 8.7 Block on Moving Belt">
+            <line x1="25" y1="52" x2="25" y2="18" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="25,16 21,23 29,23" fill="#1e56a0" />
+            <text x="31" y="23" font-size="10" font-weight="700" fill="#1e56a0">+y</text>
+            <line x1="25" y1="52" x2="62" y2="52" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="64,52 57,48 57,56" fill="#1e56a0" />
+            <text x="66" y="55" font-size="10" font-weight="700" fill="#1e56a0">+x</text>
+
+            <rect x="40" y="132" width="280" height="14" rx="4" fill="#d5e1ee" stroke="#0f2c48" stroke-width="2" />
+            <line x1="75" y1="160" x2="145" y2="160" stroke="#0f2c48" stroke-width="1.8" />
+            <polygon points="75,160 84,156 84,164" fill="#0f2c48" />
+            <polygon points="145,160 136,156 136,164" fill="#0f2c48" />
+            <text x="110" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#0f2c48">Belt (← / →)</text>
+
+            <rect x="135" y="92" width="56" height="40" rx="3" fill="#d5e1ee" stroke="#0f2c48" stroke-width="2" />
+            <text x="163" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2239">m</text>
+
+            <line x1="163" y1="92" x2="270" y2="34" stroke="#0f2c48" stroke-width="2.6" />
+            <line x1="163" y1="92" x2="235" y2="92" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="206" y="86" font-size="11" font-weight="700" fill="#0f2c48">θ°</text>
+            <circle cx="163" cy="92" r="4" fill="#ffffff" stroke="#0f2c48" stroke-width="2" />
+            <circle cx="270" cy="34" r="4.5" fill="#0f2c48" />
+            <text x="150" y="84" font-size="11" font-weight="700" fill="#0f2c48">A</text>
+            <text x="278" y="34" font-size="11" font-weight="700" fill="#0f2c48">B</text>
+
+            <line x1="191" y1="112" x2="255" y2="112" stroke="#dc2626" stroke-width="2.4" />
+            <polygon points="255,112 246,107 246,117" fill="#dc2626" />
+            <text x="263" y="116" font-size="11" font-weight="700" fill="#dc2626">P (N)</text>
+          </svg>
+          <div class="sign-note">Sign Convention: +x right, +y up, g = 9.81 m/s².</div>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="input-group">
+            <label for="p87_m">Block Mass m (kg)</label>
+            <input type="number" id="p87_m" value="10" oninput="calc87()" />
+          </div>
+          <div class="input-group">
+            <label for="p87_theta">Link Angle θ (deg)</label>
+            <input type="number" id="p87_theta" value="35" oninput="calc87()" />
+          </div>
+          <div class="input-group">
+            <label for="p87_muk">Kinetic Friction μk</label>
+            <input type="number" step="0.01" id="p87_muk" value="0.25" oninput="calc87()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <ul class="calc-steps" id="p87_steps"></ul>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="res-label">Block Weight (W = mg)</div>
+            <div class="res-value" id="p87_res_W">—</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">(a) P (Belt Moving Left)</div>
+            <div class="res-value" id="p87_res_a">—</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">(b) P (Belt Moving Right)</div>
+            <div class="res-value" id="p87_res_b">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLVER 3: PROBLEM 8.57 -->
+    <section class="solver-card" id="solver-857">
+      <div class="solver-header">
+        <h2>Solver 3: Block on a Wedge Against a Vertical Wall</h2>
+        <span class="source-badge">Source: Beer &amp; Johnston Problem 8.57 — Wedges &amp; Impending Slip</span>
+      </div>
+
+      <div class="top-grid">
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 190" role="img" aria-label="Problem 8.57 Block on Wedge">
+            <line x1="25" y1="52" x2="25" y2="18" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="25,16 21,23 29,23" fill="#1e56a0" />
+            <text x="31" y="23" font-size="10" font-weight="700" fill="#1e56a0">+y</text>
+            <line x1="25" y1="52" x2="62" y2="52" stroke="#1e56a0" stroke-width="1.6" />
+            <polygon points="64,52 57,48 57,56" fill="#1e56a0" />
+            <text x="66" y="55" font-size="10" font-weight="700" fill="#1e56a0">+x</text>
+
+            <rect x="285" y="25" width="14" height="135" fill="#d5e1ee" stroke="#0f2c48" stroke-width="2" />
+            <line x1="35" y1="160" x2="320" y2="160" stroke="#0f2c48" stroke-width="2.5" />
+
+            <polygon points="105,160 285,160 285,95" fill="#cbd5e1" opacity="0.55" stroke="#0f2c48" stroke-width="2" />
+            <text x="135" y="152" font-size="11" font-weight="700" fill="#0f2c48">θ</text>
+
+            <polygon points="188,130 285,95 285,48 188,83" fill="#d5e1ee" stroke="#0f2c48" stroke-width="2" />
+            <text x="236" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2239">W</text>
+
+            <line x1="48" y1="142" x2="100" y2="142" stroke="#dc2626" stroke-width="2.4" />
+            <polygon points="100,142 91,137 91,147" fill="#dc2626" />
+            <text x="34" y="146" font-size="11" font-weight="700" fill="#dc2626">P</text>
+          </svg>
+          <div class="sign-note">Sign Convention: +x right, +y up, impending sliding on all surfaces.</div>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="input-group">
+            <label for="p857_W">Block Weight W (lb)</label>
+            <input type="number" id="p857_W" value="200" oninput="calc857()" />
+          </div>
+          <div class="input-group">
+            <label for="p857_mus">Static Friction μs</label>
+            <input type="number" step="0.01" id="p857_mus" value="0.25" oninput="calc857()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3>Step-by-Step Equilibrium Calculation</h3>
+        <ul class="calc-steps" id="p857_steps"></ul>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="res-label">Angle of Friction (φs)</div>
+            <div class="res-value" id="p857_phi">—</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">Wedge Angle (θ)</div>
+            <div class="res-value" id="p857_theta">—</div>
+          </div>
+          <div class="result-card">
+            <div class="res-label">Normal Force from Wall (N)</div>
+            <div class="res-value" id="p857_N">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    Civil Engineering Self-Check Calculator • Friction &amp; Wedges
+    Statics of Rigid Bodies — Interactive Solver Portfolio | MENDOZA, RUTH ANGELA I. (BSCE - 2110)
   </footer>
 
   <script>
-    function openSolver(id) {
-      document.getElementById('dashboard-view').style.display = 'none';
-      document.querySelectorAll('.solver-view').forEach(el => el.classList.remove('active'));
-      document.getElementById('solver-' + id).classList.add('active');
-    }
-
-    function goHome() {
-      document.querySelectorAll('.solver-view').forEach(el => el.classList.remove('active'));
-      document.getElementById('dashboard-view').style.display = 'block';
-    }
-
     function degToRad(d) { return d * Math.PI / 180; }
     function radToDeg(r) { return r * 180 / Math.PI; }
 
@@ -578,14 +603,23 @@
       const mus = parseFloat(document.getElementById('p89_mus').value) || 0;
       const muk = parseFloat(document.getElementById('p89_muk').value) || 0;
 
+      const betaDeg = theta - alpha;
       const a = degToRad(alpha);
-      const b = degToRad(theta - alpha);
+      const b = degToRad(betaDeg);
       const phiS = Math.atan(mus);
       const phiK = Math.atan(muk);
 
       const Pa = (W * Math.sin(a + phiS)) / Math.cos(b - phiS);
       const Pb = (W * Math.sin(a + phiK)) / Math.cos(b - phiK);
       const Pc = (W * Math.sin(a - phiS)) / Math.cos(b + phiS);
+
+      document.getElementById('p89_steps').innerHTML = `
+        <li><strong>Relative Force Angle:</strong> β = θ − α = ${theta.toFixed(1)}° − ${alpha.toFixed(1)}° = <strong>${betaDeg.toFixed(2)}°</strong></li>
+        <li><strong>Friction Angles:</strong> φ<sub>s</sub> = tan<sup>−1</sup>(${mus}) = <strong>${radToDeg(phiS).toFixed(2)}°</strong>; &nbsp; φ<sub>k</sub> = tan<sup>−1</sup>(${muk}) = <strong>${radToDeg(phiK).toFixed(2)}°</strong></li>
+        <li><strong>Part (a) Impending Up:</strong> P = W sin(α + φ<sub>s</sub>) / cos(β − φ<sub>s</sub>) = ${W} sin(${(alpha + radToDeg(phiS)).toFixed(2)}°) / cos(${(betaDeg - radToDeg(phiS)).toFixed(2)}°) = <strong>${Pa.toFixed(3)} N</strong></li>
+        <li><strong>Part (b) Moving Up:</strong> P = W sin(α + φ<sub>k</sub>) / cos(β − φ<sub>k</sub>) = <strong>${Pb.toFixed(3)} N</strong></li>
+        <li><strong>Part (c) Prevent Moving Down:</strong> P = W sin(α − φ<sub>s</sub>) / cos(β + φ<sub>s</sub>) = <strong>${Pc.toFixed(3)} N</strong></li>
+      `;
 
       document.getElementById('p89_res_a').textContent = Pa.toFixed(2) + ' N';
       document.getElementById('p89_res_b').textContent = Pb.toFixed(2) + ' N';
@@ -594,13 +628,22 @@
 
     function calc87() {
       const m = parseFloat(document.getElementById('p87_m').value) || 0;
-      const theta = degToRad(parseFloat(document.getElementById('p87_theta').value) || 0);
+      const thetaDeg = parseFloat(document.getElementById('p87_theta').value) || 0;
       const muk = parseFloat(document.getElementById('p87_muk').value) || 0;
-      const W = m * 9.81;
 
+      const theta = degToRad(thetaDeg);
+      const W = m * 9.81;
       const Pa = (muk * W) / (1 + muk * Math.tan(theta));
       const Pb = (muk * W) / (1 - muk * Math.tan(theta));
 
+      document.getElementById('p87_steps').innerHTML = `
+        <li><strong>Block Weight:</strong> W = m·g = ${m} × 9.81 = <strong>${W.toFixed(2)} N</strong></li>
+        <li><strong>Angle Conversion:</strong> θ = ${thetaDeg.toFixed(2)}° × (π / 180) = <strong>${theta.toFixed(4)} rad</strong></li>
+        <li><strong>Part (a) Belt Moving Left (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0):</strong> P = μ<sub>k</sub>W / (1 + μ<sub>k</sub> tan θ) = <strong>${Pa.toFixed(3)} N (→)</strong></li>
+        <li><strong>Part (b) Belt Moving Right (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0):</strong> P = μ<sub>k</sub>W / (1 − μ<sub>k</sub> tan θ) = <strong>${Pb.toFixed(3)} N (→)</strong></li>
+      `;
+
+      document.getElementById('p87_res_W').textContent = W.toFixed(2) + ' N (↓)';
       document.getElementById('p87_res_a').textContent = Pa.toFixed(2) + ' N';
       document.getElementById('p87_res_b').textContent = Pb.toFixed(2) + ' N';
     }
@@ -608,12 +651,20 @@
     function calc857() {
       const W = parseFloat(document.getElementById('p857_W').value) || 0;
       const mus = parseFloat(document.getElementById('p857_mus').value) || 0;
+
       const phiS = Math.atan(mus);
-      const theta = 2 * phiS;
+      const phiDeg = radToDeg(phiS);
+      const thetaDeg = 2 * phiDeg;
       const N_wall = (W * Math.sin(phiS)) / (Math.cos(phiS) - mus * Math.sin(phiS));
 
-      document.getElementById('p857_phi').textContent = radToDeg(phiS).toFixed(2) + '°';
-      document.getElementById('p857_theta').textContent = radToDeg(theta).toFixed(2) + '°';
+      document.getElementById('p857_steps').innerHTML = `
+        <li><strong>Static Friction Angle:</strong> φ<sub>s</sub> = tan<sup>−1</sup>(${mus}) = <strong>${phiDeg.toFixed(2)}°</strong></li>
+        <li><strong>Wedge Angle for Impending Slip:</strong> θ = 2φ<sub>s</sub> = 2(${phiDeg.toFixed(2)}°) = <strong>${thetaDeg.toFixed(2)}°</strong></li>
+        <li><strong>Wall Normal Force Equilibrium:</strong> N = W sin(φ<sub>s</sub>) / (cos φ<sub>s</sub> − μ<sub>s</sub> sin φ<sub>s</sub>) = <strong>${N_wall.toFixed(3)} lb</strong></li>
+      `;
+
+      document.getElementById('p857_phi').textContent = phiDeg.toFixed(2) + '°';
+      document.getElementById('p857_theta').textContent = thetaDeg.toFixed(2) + '°';
       document.getElementById('p857_N').textContent = N_wall.toFixed(2) + ' lb';
     }
 
