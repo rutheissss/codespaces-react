@@ -27,6 +27,16 @@
       color: var(--ink);
       line-height: 1.55;
     }
+    sub, sup {
+      display: inline;
+      line-height: 0;
+      font-size: 0.75em;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.25em; }
+
     header {
       background: var(--navy);
       color: #ffffff;
@@ -127,7 +137,8 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .label-text { display: inline; white-space: nowrap; }
     input {
       padding: 9px 11px;
       border: 1px solid #cbd5e1;
@@ -149,7 +160,6 @@
   </header>
 
   <main class="wrap">
-    <!-- Key Definitions -->
     <section class="card" id="section-definitions">
       <h2>Key Definitions: Friction, Wedges &amp; Equilibrium</h2>
       <div class="source-pill">Source: Statics Reference — Core Terms &amp; Friction Parameters</div>
@@ -199,7 +209,6 @@
       </div>
     </section>
 
-    <!-- Key Friction & Equilibrium Summary -->
     <section class="summary-panel" id="section-summary">
       <h3>Key Friction &amp; Equilibrium Summary</h3>
       <ul>
@@ -214,7 +223,6 @@
       </div>
     </section>
 
-    <!-- Problem P1 -->
     <section class="card" id="solver-p1">
       <h2>Problem P1: Block on an Inclined Rail (Friction)</h2>
       <div class="source-pill">Beer &amp; Johnston Problem 8.9 &bull; Coded Solver — Handwritten Waived</div>
@@ -230,11 +238,11 @@
         <div class="svg-note">Sign Convention: +x up incline, +y perpendicular to rail (&alpha;).</div>
       </div>
       <div class="inputs-grid">
-        <label>Block Weight W (N) <input id="p1-W" type="number" step="any" value="600" oninput="solveP1()" /></label>
-        <label>Rail Angle &alpha; (deg) <input id="p1-alpha" type="number" step="any" value="35" oninput="solveP1()" /></label>
-        <label>Force Angle &theta; (deg) <input id="p1-theta" type="number" step="any" value="60" oninput="solveP1()" /></label>
-        <label>Static Friction &mu;<sub>s</sub> <input id="p1-us" type="number" step="any" value="0.25" oninput="solveP1()" /></label>
-        <label>Kinetic Friction &mu;<sub>k</sub> <input id="p1-uk" type="number" step="any" value="0.20" oninput="solveP1()" /></label>
+        <label><span class="label-text">Block Weight W (N)</span> <input id="p1-W" type="number" step="any" value="600" oninput="solveP1()" /></label>
+        <label><span class="label-text">Rail Angle &alpha; (deg)</span> <input id="p1-alpha" type="number" step="any" value="35" oninput="solveP1()" /></label>
+        <label><span class="label-text">Force Angle &theta; (deg)</span> <input id="p1-theta" type="number" step="any" value="60" oninput="solveP1()" /></label>
+        <label><span class="label-text">Static Friction &mu;<sub>s</sub></span> <input id="p1-us" type="number" step="any" value="0.25" oninput="solveP1()" /></label>
+        <label><span class="label-text">Kinetic Friction &mu;<sub>k</sub></span> <input id="p1-uk" type="number" step="any" value="0.20" oninput="solveP1()" /></label>
       </div>
       <div class="summary-panel">
         <h3>Step-by-Step Equilibrium Calculation</h3>
@@ -247,7 +255,6 @@
       </div>
     </section>
 
-    <!-- Problem P2 -->
     <section class="card" id="solver-p2">
       <h2>Problem P2: Block on Moving Belt Attached to Link AB</h2>
       <div class="source-pill">Beer &amp; Johnston Problem 8.7 &bull; Coded Solver — Handwritten Waived</div>
@@ -276,9 +283,9 @@
         <div class="svg-note">External horizontal force P maintains belt equilibrium; (a) Belt Left uses 1 &minus; &mu;<sub>k</sub> tan &theta;, (b) Belt Right uses 1 + &mu;<sub>k</sub> tan &theta;.</div>
       </div>
       <div class="inputs-grid">
-        <label>Block Mass m (kg) <input id="p2-m" type="number" step="any" value="10" oninput="solveP2()" /></label>
-        <label>Link Angle &theta; (deg) <input id="p2-theta" type="number" step="any" value="35" oninput="solveP2()" /></label>
-        <label>Kinetic Friction &mu;<sub>k</sub> <input id="p2-uk" type="number" step="any" value="0.25" oninput="solveP2()" /></label>
+        <label><span class="label-text">Block Mass m (kg)</span> <input id="p2-m" type="number" step="any" value="10" oninput="solveP2()" /></label>
+        <label><span class="label-text">Link Angle &theta; (deg)</span> <input id="p2-theta" type="number" step="any" value="35" oninput="solveP2()" /></label>
+        <label><span class="label-text">Kinetic Friction &mu;<sub>k</sub></span> <input id="p2-uk" type="number" step="any" value="0.25" oninput="solveP2()" /></label>
       </div>
       <div class="summary-panel">
         <h3>Step-by-Step Equilibrium Calculation</h3>
@@ -291,7 +298,6 @@
       </div>
     </section>
 
-    <!-- Problem P3 -->
     <section class="card" id="solver-p3">
       <h2>Problem P3: Block on a Wedge Against a Vertical Wall</h2>
       <div class="source-pill">Beer &amp; Johnston Problem 8.57 &bull; Coded Solver — Handwritten Waived</div>
@@ -307,8 +313,8 @@
         <div class="svg-note">Upward wall friction uses cos(&phi;<sub>s</sub>) + &mu;<sub>s</sub> sin(&phi;<sub>s</sub>) in the denominator.</div>
       </div>
       <div class="inputs-grid">
-        <label>Block Weight W (lb) <input id="p3-W" type="number" step="any" value="200" oninput="solveP3()" /></label>
-        <label>Static Friction &mu;<sub>s</sub> <input id="p3-us" type="number" step="any" value="0.25" oninput="solveP3()" /></label>
+        <label><span class="label-text">Block Weight W (lb)</span> <input id="p3-W" type="number" step="any" value="200" oninput="solveP3()" /></label>
+        <label><span class="label-text">Static Friction &mu;<sub>s</sub></span> <input id="p3-us" type="number" step="any" value="0.25" oninput="solveP3()" /></label>
       </div>
       <div class="summary-panel">
         <h3>Step-by-Step Equilibrium Calculation</h3>
